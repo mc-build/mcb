@@ -1,6 +1,6 @@
 {
   "name": "mc-build",
-  "version": "4.3.2",
+  "version": "4.3.3",
   "description": "A language for creating minecraft datapacks",
   "module": "dist/libmcb.js",
   "browser": "dist/libmcb.browser.js",
@@ -11,19 +11,22 @@
   },
   "exports": {
     "./*": {
+      "types": "./dist/src/*.d.ts",
       "import": "./dist/*.js",
-      "types": "./dist/*.d.ts"
+      "default": "./dist/*.js"
     },
     "./perf": {
+      "types": "./dist/src/libmcb.d.ts",
       "import": "./dist/libmcb.perf.js",
-      "types": "./dist/libmcb.d.ts"
+      "default": "./dist/libmcb.perf.js"
     },
     ".": {
+      "types": "./dist/src/libmcb.d.ts",
       "import": "./dist/libmcb.js",
-      "types": "./dist/libmcb.d.ts"
+      "default": "./dist/libmcb.js"
     }
   },
-  "types": "dist/libmcb.d.ts",
+  "types": "dist/src/libmcb.d.ts",
   "repository": "git@github.com:mc-build/mcb.git",
   "author": "Ian Senne <ian@iansenne.com>",
   "license": "MIT",
