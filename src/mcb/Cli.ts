@@ -2,6 +2,7 @@ import path from "node:path";
 import process from "node:process";
 
 import { create, doBuild, generate, BuildOpts } from "./AppMain";
+import { link } from "./Link";
 import { Logger } from "./Logger";
 import { getVersionString } from "./Version";
 import { McbError } from "../mcl/error/McbError";
@@ -69,6 +70,7 @@ function showHelp(): void {
 	Logger.log("  mcb watch");
 	Logger.log("  mcb create <pack-name>");
 	Logger.log("  mcb generate <file>");
+	Logger.log("  mcb link [name]");
 	Logger.log("");
 	Logger.log("Flags:");
 	Logger.log("  --lib <path>     Override library directory");
@@ -117,6 +119,9 @@ async function runCommand(
 			await generate(outfile, buildOptions);
 			return;
 		}
+		case "link":
+			await link(options.baseDir, args[0]);
+			return;
 		case "version":
 			showVersion();
 			return;
